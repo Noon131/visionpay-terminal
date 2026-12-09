@@ -5,6 +5,7 @@ browser: Tesseract.js does the OCR and Pyodide runs this repository's Python cod
 
     python scripts/build_pages.py
 """
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -44,12 +45,16 @@ def main():
     for f in PY:
         shutil.copy(ROOT / "app" / f, DOCS / "py" / "app" / f)
 
+    # a content hash on each local file, so browsers never mix an old script with a new one
+    def v(name):
+        return name + "?v=" + hashlib.sha1((DOCS / name).read_bytes()).hexdigest()[:8]
+
     html = (STATIC / "index.html").read_text(encoding="utf-8")
-    html = html.replace('href="/static/style.css">', 'href="style.css">\n  <link rel="stylesheet" href="demo.css">')
+    html = html.replace('href="/static/style.css">', f'href="{v("style.css")}">\n  <link rel="stylesheet" href="{v("demo.css")}">')
     html = html.replace("</nav>", "</nav>\n" + DEMO_BAR, 1)
     html = html.replace('<script src="/static/app.js"></script>',
                         f'<script src="{PYODIDE}"></script>\n<script src="{TESSERACT}"></script>\n'
-                        '<script src="demo-backend.js"></script>\n<script src="app.js"></script>')
+                        f'<script src="{v("demo-backend.js")}"></script>\n<script src="{v("app.js")}"></script>')
     assert "demo-backend.js" in html and "demo.css" in html, "index.html layout changed; update build_pages.py"
     (DOCS / "index.html").write_text(html, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("")
