@@ -45,14 +45,40 @@
     .then(() => setStatus("প্রস্তুত · সব কাজ আপনার browser এর ভেতরেই হচ্ছে", "ready"))
     .catch(err => { console.error(err); setStatus("মডেল লোড হয়নি। পেজটি আবার লোড করুন।", "error"); });
 
+  /* Tesseract returns single words (and sometimes single characters of a large numeral, "5" "0" "0").
+   * EasyOCR, which the server version uses, returns phrases. Merge words that sit close together on the
+   * same line so the Python code receives the same kind of tokens. */
+  function mergeWords(words) {
+    const out = [];
+    for (const w of words) {
+      const text = (w.text || "").trim();
+      if (!text) continue;
+      const cur = { text, conf: w.confidence, x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1 };
+      const prev = out[out.length - 1];
+      if (prev) {
+        const h = Math.max(prev.y1 - prev.y0, cur.y1 - cur.y0);
+        const sameLine = Math.abs((prev.y0 + prev.y1) / 2 - (cur.y0 + cur.y1) / 2) < h / 2;
+        const gap = cur.x0 - prev.x1;
+        if (sameLine && gap >= -h / 4 && gap < h * 0.6) {
+          const digits = /\d$/.test(prev.text) && /^\d/.test(cur.text);
+          prev.text += (digits ? "" : " ") + cur.text;
+          prev.conf = Math.min(prev.conf, cur.conf);
+          prev.x1 = Math.max(prev.x1, cur.x1); prev.y0 = Math.min(prev.y0, cur.y0); prev.y1 = Math.max(prev.y1, cur.y1);
+          continue;
+        }
+      }
+      out.push(cur);
+    }
+    return out.map(t => ({ text: t.text, conf: t.conf, box: [t.x0, t.y0, t.x1 - t.x0, t.y1 - t.y0] }));
+  }
+
   async function readWords(blob) {
     const worker = await ready.ocr;
     const { data } = await worker.recognize(blob);
-    return (data.words || []).map(w => ({
-      text: w.text, conf: w.confidence,
-      box: [w.bbox.x0, w.bbox.y0, w.bbox.x1 - w.bbox.x0, w.bbox.y1 - w.bbox.y0],
-    }));
+    return mergeWords(data.words || []);
   }
+
+  window.vpReadWords = readWords;   // handy for debugging in the console
 
   window.fetch = async (input, opts = {}) => {
     const url = new URL(typeof input === "string" ? input : input.url, location.href);
