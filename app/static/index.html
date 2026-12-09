@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionPay Terminal</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>VisionPay <b>Terminal</b></div>
+  <div class="controls">
+    <button id="voice-cmd" class="icon" title="Voice command (Bangla)">🎙️</button>
+    <label class="switch" title="Read results aloud"><input type="checkbox" id="speak" checked><span>🔊 বাংলা ভয়েস</span></label>
+  </div>
+</header>
+
+<nav class="modes" id="modes">
+  <button data-mode="cash" class="active">💵 টাকা গণনা<small>Cash count</small></button>
+  <button data-mode="verify">🛡️ জাল নোট যাচাই<small>Fake check</small></button>
+  <button data-mode="mobile">📱 মোবাইল নম্বর<small>Number scan</small></button>
+  <button data-mode="document">🪪 ডকুমেন্ট<small>NID · Passport · Receipt</small></button>
+</nav>
+
+<main class="wrap">
+  <section class="camera card">
+    <div class="viewport">
+      <video id="video" autoplay playsinline muted></video>
+      <img id="preview" alt="" hidden>
+      <div class="frame" id="frame"></div>
+      <div class="hint" id="hint">নোটটি ফ্রেমের ভেতরে ধরুন</div>
+    </div>
+    <div class="actions">
+      <button id="capture" class="primary">📸 স্ক্যান করুন <kbd>Space</kbd></button>
+      <label class="ghost">🖼️ ছবি আপলোড<input type="file" id="upload" accept="image/*" hidden></label>
+      <select id="doc-kind" hidden>
+        <option value="auto">Auto detect</option><option value="nid">NID</option>
+        <option value="passport">Passport</option><option value="receipt">Receipt</option>
+      </select>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card" id="cash-panel">
+      <div class="row between"><h2>মোট টাকা</h2><span class="muted" id="note-count">০টি নোট</span></div>
+      <div class="total" id="total">৳ 0</div>
+      <div class="breakdown" id="breakdown"></div>
+      <div class="row">
+        <button class="ghost small" id="undo">↶ শেষটি বাদ</button>
+        <button class="ghost small" id="reset">নতুন গণনা</button>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ফলাফল</h2>
+      <div id="result" class="result muted">এখনো কিছু স্ক্যান করা হয়নি।</div>
+    </div>
+    <div class="card">
+      <h2>সাম্প্রতিক</h2>
+      <ul id="history" class="history"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="credit">Built by Mubas Sera Noon</footer>
+
+<canvas id="canvas" hidden></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>
