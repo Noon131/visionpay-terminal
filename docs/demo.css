@@ -1,0 +1,13 @@
+/* Extra styles for the GitHub Pages demo */
+.demo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 24px 16px; padding: 10px 14px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 12px; font-size: .85rem; }
+.demo-bar b { color: var(--brand); }
+#demo-status { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+#demo-status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; animation: pulse 1.2s infinite; }
+#demo-status[data-state=ready]::before { background: var(--brand); animation: none; }
+#demo-status[data-state=error]::before { background: #ef4444; animation: none; }
+@keyframes pulse { 50% { opacity: .3; } }
+.demo-bar .samples { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.demo-bar .samples button { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 99px;
+  padding: 5px 12px; cursor: pointer; font: inherit; font-size: .8rem; }
+.demo-bar .samples button:hover { border-color: var(--brand); }

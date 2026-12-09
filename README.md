@@ -14,6 +14,8 @@
 🏆 **Built for the AI Dev Fest 2026 AI Hackathon**<br>
 👨‍🏫 Guided by **Dr. Md. Akhtaruzzaman**
 
+[🌐 Live Demo](https://noon131.github.io/visionpay-terminal/)
+
 </div>
 
 VisionPay Terminal turns any laptop or phone camera into a talking cash counter. Show it Bangladeshi banknotes, mobile numbers or documents, and it reads them with **EasyOCR**, works out what it sees, and **speaks the result in Bangla**. It is built for shopkeepers who handle a lot of cash and for visually impaired users who need a second pair of eyes.
@@ -24,7 +26,7 @@ VisionPay Terminal turns any laptop or phone camera into a talking cash counter.
 
 ## 📑 Contents
 
-[Overview](#-overview) · [Gallery](#-gallery) · [Features](#-features) · [How it works](#-how-it-works) · [Installation](#%EF%B8%8F-installation) · [API](#-api) · [Tests](#-tests) · [Project structure](#-project-structure) · [Privacy](#-privacy) · [Author](#-author) · [Acknowledgement](#-acknowledgement) · [License](#-license)
+[Overview](#-overview) · [Live demo](#-live-demo) · [Gallery](#-gallery) · [Features](#-features) · [How it works](#-how-it-works) · [Installation](#%EF%B8%8F-installation) · [API](#-api) · [Tests](#-tests) · [Project structure](#-project-structure) · [Privacy](#-privacy) · [Author](#-author) · [Acknowledgement](#-acknowledgement) · [License](#-license)
 
 ## 📌 Overview
 
@@ -33,6 +35,18 @@ Counting cash by hand is slow, and fake notes are hard to spot in a busy shop. F
 - The **camera** reads each note and keeps a running total, so nothing needs to be counted twice.
 - A **counterfeit screen** flags notes that look like photocopies or are missing security print.
 - Every result is **spoken in Bangla**, and the app listens to **Bangla voice commands**, so it can be used without looking at the screen.
+
+## 🌐 Live demo
+
+**[noon131.github.io/visionpay-terminal](https://noon131.github.io/visionpay-terminal/)** runs the whole app in your browser, with no install and no server:
+
+- **Tesseract.js** reads the text in the photo (Bangla + English).
+- **Pyodide** runs this repository's own Python code (`app/services`, `app/imaging`) on the result.
+- Images never leave your device.
+
+Allow the camera, or tap one of the sample images (৳500 note, ৳100 note, mobile number, bKash receipt). The first load takes 20 to 40 seconds while the models download. The full app with EasyOCR and MongoDB is more accurate; run it with Docker as shown below.
+
+The demo is built from `app/static` and `web/demo` with `python scripts/build_pages.py`.
 
 ## 📸 Gallery
 
@@ -174,6 +188,9 @@ app/
     extractors.py       mobile, NID, passport MRZ and receipt parsers
     bangla.py           Bangla digits and number-to-words for speech
   static/               web UI (camera, voice, results)
+web/demo/               browser backend for the GitHub Pages demo (Pyodide + Tesseract.js)
+docs/                   built demo served by GitHub Pages
+scripts/                demo build and sample image scripts
 tests/                  pytest suite
 ```
 
