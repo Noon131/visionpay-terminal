@@ -117,6 +117,13 @@ watermark, security thread or UV inspection.
 
 ## ⚙️ Installation
 
+### Get the code
+
+```bash
+git clone https://github.com/Noon131/visionpay-terminal.git
+cd visionpay-terminal
+```
+
 ### With Docker (includes MongoDB and the OCR models)
 
 ```bash
@@ -203,6 +210,14 @@ Images are processed in memory and are never stored. Only the extracted result o
 **Mubas Sera Noon**
 Department of CSE, Daffodil International University
 [GitHub @Noon131](https://github.com/Noon131) · [Portfolio](https://noon131.github.io)
+
+Repository maintained by **Mubas Sera Noon**: [GitHub @Noon131](https://github.com/Noon131)
+
+📦 **Repository:** <https://github.com/Noon131/visionpay-terminal>
+
+```bash
+git clone https://github.com/Noon131/visionpay-terminal.git
+```
 
 ## 🙏 Acknowledgement
 
